@@ -2428,3 +2428,314 @@ h1, h2, h3, h4 {
     animation: none;
   }
 }
+
+/* ---------- Mobile & Tablet Polish: Services, Next-Gen Operatory & Blog ---------- */
+.featured-post--blog {
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 14px 40px rgba(10, 20, 45, 0.08);
+  background: #ffffff;
+  border: 1px solid rgba(14, 30, 61, 0.08);
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  margin-bottom: 60px;
+}
+.featured-post--blog .ph {
+  min-height: 380px;
+  position: relative;
+  overflow: hidden;
+}
+.featured-post--blog .txt {
+  padding: 48px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.featured-post--blog .meta {
+  flex-wrap: wrap;
+  row-gap: 4px;
+}
+
+.blog-article-layout {
+  display: grid;
+  grid-template-columns: 1.8fr 1fr;
+  gap: 50px;
+  align-items: start;
+}
+
+.service-detail-layout {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 50px;
+  align-items: start;
+}
+
+.estimator-layout > *,
+.estimator-selector,
+.estimator-display-card,
+.apple-tech-card,
+.blog-article-layout > *,
+.service-detail-layout > * {
+  min-width: 0;
+}
+
+@media (max-width: 1024px) {
+  .apple-tech-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+    margin-top: 36px;
+  }
+  .estimator-box {
+    padding: 32px 28px;
+    margin: 36px 0;
+  }
+  .estimator-layout {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .estimator-display-card {
+    padding: 28px 24px;
+  }
+}
+
+@media (max-width: 960px) {
+  .featured-post--blog {
+    grid-template-columns: 1fr;
+    margin-bottom: 40px;
+  }
+  .featured-post--blog .ph {
+    min-height: 260px;
+    max-height: 320px;
+  }
+  .featured-post--blog .txt {
+    padding: 32px 26px;
+  }
+  .blog-article-layout {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+  .service-detail-layout {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+}
+
+@media (max-width: 640px) {
+  /* Services Hero */
+  .svc-apple-hero {
+    padding-top: 112px;
+    padding-bottom: 48px;
+  }
+  .svc-apple-hero h1 {
+    font-size: 32px;
+    line-height: 1.15;
+  }
+  .svc-apple-hero p.lead {
+    font-size: 15px;
+    margin-bottom: 24px;
+  }
+
+  /* Transparency First — Interactive Treatment & Investment Estimator */
+  .estimator-box {
+    padding: 20px 16px;
+    border-radius: 20px;
+    margin: 28px 0;
+    overflow: hidden;
+  }
+  .estimator-layout {
+    gap: 20px;
+  }
+  .estimator-opt-btn {
+    padding: 14px 14px;
+    gap: 12px;
+    border-radius: 14px;
+    width: 100%;
+  }
+  .estimator-opt-btn:hover {
+    transform: none;
+  }
+  .estimator-opt-btn > div:first-child {
+    min-width: 0;
+  }
+  .estimator-opt-name {
+    font-size: 14.5px;
+    line-height: 1.3;
+  }
+  .estimator-opt-sub {
+    font-size: 11.5px;
+    line-height: 1.35;
+  }
+  .estimator-opt-price {
+    font-size: 15px;
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+  .estimator-display-card {
+    padding: 20px 16px;
+    border-radius: 18px;
+  }
+  .estimator-display-header {
+    flex-direction: column;
+    gap: 12px;
+    padding-bottom: 16px;
+    margin-bottom: 16px;
+  }
+  .estimator-display-title {
+    font-size: 19px;
+    line-height: 1.3;
+  }
+  .estimator-display-fin {
+    font-size: 24px;
+    text-align: left;
+  }
+  .estimator-grid-metrics {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+  .estimator-metric-cell {
+    padding: 12px;
+    border-radius: 12px;
+  }
+  .estimator-metric-lbl {
+    font-size: 10.5px;
+  }
+  .estimator-metric-val {
+    font-size: 13.5px;
+    line-height: 1.3;
+    word-break: break-word;
+  }
+  #est-book-btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  /* Before & After Slider */
+  .ba-container {
+    border-radius: 16px;
+    margin-top: 24px;
+  }
+  .ba-label {
+    top: 10px;
+    padding: 4px 9px;
+    font-size: 11px;
+    max-width: 46%;
+    line-height: 1.25;
+    white-space: normal;
+  }
+  .ba-label-before {
+    left: 10px;
+  }
+  .ba-label-after {
+    right: 10px;
+  }
+  .ba-handle {
+    width: 40px;
+    height: 40px;
+  }
+
+  /* Next-Gen Operatory */
+  .apple-tech-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    margin-top: 28px;
+  }
+  .apple-tech-card {
+    padding: 20px 18px;
+    border-radius: 18px;
+  }
+  .apple-tech-badge {
+    margin-bottom: 10px;
+    font-size: 11px;
+  }
+  .apple-tech-card h3 {
+    font-size: 17.5px;
+    margin-bottom: 6px;
+  }
+  .apple-tech-card p {
+    font-size: 13.5px;
+    line-height: 1.5;
+  }
+  .apple-tech-card .stat-chip {
+    margin-top: 14px;
+    padding-top: 12px;
+    font-size: 12.5px;
+  }
+
+  /* Core Services List */
+  .provide-row {
+    padding: 20px 18px;
+    gap: 12px;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .provide-row h3 {
+    flex: auto;
+    font-size: 19px;
+  }
+  .provide-row p {
+    min-width: 0;
+    font-size: 14px;
+  }
+
+  /* Blog Section */
+  .featured-post--blog {
+    border-radius: 18px;
+    margin-bottom: 32px;
+  }
+  .featured-post--blog .ph {
+    min-height: 210px;
+    max-height: 240px;
+  }
+  .featured-post--blog .txt {
+    padding: 22px 18px;
+  }
+  .featured-post--blog h3 {
+    font-size: 20px !important;
+    line-height: 1.3;
+    margin-bottom: 10px !important;
+  }
+  .featured-post--blog p {
+    font-size: 14px !important;
+    margin-bottom: 18px !important;
+  }
+  .featured-post--blog .meta {
+    font-size: 12px !important;
+    gap: 6px !important;
+  }
+  .blog-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .blog-card {
+    height: 240px;
+    border-radius: 18px;
+  }
+  .blog-card .txt {
+    left: 16px;
+    right: 16px;
+    bottom: 16px;
+  }
+  .blog-card h4 {
+    font-size: 17px;
+  }
+  .blog-card .readmore {
+    opacity: 1;
+    transform: translateY(0);
+    margin-top: 8px;
+  }
+  .blog-article-layout article {
+    font-size: 15px !important;
+    line-height: 1.7 !important;
+  }
+  .blog-article-layout h3 {
+    font-size: 20px !important;
+    margin: 26px 0 10px !important;
+  }
+}
+
+@media (max-width: 360px) {
+  .estimator-grid-metrics {
+    grid-template-columns: 1fr;
+  }
+}
