@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>MeDent Dental Studio — Where Every Smile Matters | Sanpada, Navi Mumbai</title>
 <link rel="icon" type="image/png" href="images/medent-logo.png">
-<link rel="stylesheet" href="css/style.css?v=20261222md">
+<link rel="stylesheet" href="css/style.css?v=20261222santa">
 </head>
 <body>
 
@@ -58,6 +58,146 @@
     <div class="hero-slide" style="background-image: url('images/svc_cosmetic.jpg');"></div>
     <div class="hero-slide" style="background-image: url('images/svc_restorative.jpg');"></div>
     <div class="hero-slideshow-overlay"></div>
+  </div>
+
+  <!-- Festive Hero Snowfall -->
+  <canvas class="hero-snow-canvas" id="hero-snow-canvas" aria-hidden="true"></canvas>
+
+  <!-- Flying Waving Santa Animation -->
+  <div class="hero-santa-stage" aria-hidden="true">
+    <div class="hero-santa-rig">
+      <div class="hero-santa-bob">
+        <div class="santa-speech-bubble">
+          <svg class="santa-bubble-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5C9.4 2.5 7.4 4.2 6.6 6.2c-.8 2-.9 4.7-.1 7.2.7 2.2 1.5 6.4 2.6 7.5.9.9 1.7-1.6 2.2-3.8.2-.8.5-1.1.7-1.1s.5.3.7 1.1c.5 2.2 1.3 4.7 2.2 3.8 1.1-1.1 1.9-5.3 2.6-7.5.8-2.5.7-5.2-.1-7.2-.8-2-2.8-3.7-5.4-3.7z" fill="#e0f7f3" stroke="#0d9488"/></svg>
+          <span>Your friendly neighborhood dentist!</span>
+        </div>
+
+        <svg class="santa-svg" viewBox="0 0 280 112" xmlns="http://www.w3.org/2000/svg" fill="none">
+          <defs>
+            <radialGradient id="rudolphGlow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#ff4d4d" stop-opacity="0.95"/>
+              <stop offset="55%" stop-color="#ff2e2e" stop-opacity="0.45"/>
+              <stop offset="100%" stop-color="#ff2e2e" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="sleighRed" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#e11d48"/>
+              <stop offset="100%" stop-color="#881337"/>
+            </linearGradient>
+            <linearGradient id="goldTrim" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#fde68a"/>
+              <stop offset="50%" stop-color="#f59e0b"/>
+              <stop offset="100%" stop-color="#fef08a"/>
+            </linearGradient>
+          </defs>
+
+          <!-- Magical sparkle dust trail -->
+          <g class="santa-sparkles">
+            <circle class="santa-sparkle" cx="10" cy="64" r="2.2" fill="#fde68a"/>
+            <circle class="santa-sparkle s2" cx="22" cy="54" r="1.7" fill="#ffffff"/>
+            <circle class="santa-sparkle s3" cx="28" cy="76" r="2.6" fill="#f59e0b"/>
+            <circle class="santa-sparkle s4" cx="40" cy="48" r="1.8" fill="#fef08a"/>
+            <circle class="santa-sparkle" cx="42" cy="70" r="1.5" fill="#ffffff"/>
+            <circle class="santa-sparkle s2" cx="18" cy="84" r="1.5" fill="#99f6e4"/>
+          </g>
+
+          <!-- Reins -->
+          <path d="M126 62 C152 68, 174 62, 198 56" stroke="url(#goldTrim)" stroke-width="2" stroke-linecap="round"/>
+          <path d="M126 68 C154 76, 178 72, 204 62" stroke="#f59e0b" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="3 2"/>
+
+          <!-- Gift sack inside back of sleigh -->
+          <path d="M50 56 C44 42, 54 34, 65 38 C73 41, 74 52, 70 62 Z" fill="#92400e" stroke="#f59e0b" stroke-width="1"/>
+          <path d="M52 38 L58 43 L64 38" stroke="#fde68a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- Wrapped gift box peeking out -->
+          <rect x="44" y="50" width="13" height="12" rx="2" transform="rotate(-14 44 50)" fill="#0d9488"/>
+          <line x1="49" y1="49" x2="52" y2="61" stroke="#fde68a" stroke-width="2"/>
+
+          <!-- Santa Waving Arm (animated around shoulder) -->
+          <g class="santa-wave-arm">
+            <path d="M98 52 C106 44, 113 36, 116 25" stroke="#dc2626" stroke-width="9" stroke-linecap="round"/>
+            <!-- White fur cuff -->
+            <circle cx="115" cy="27" r="5" fill="#ffffff"/>
+            <!-- Red mitten hand -->
+            <ellipse cx="118" cy="20" rx="5.2" ry="6.2" transform="rotate(14 118 20)" fill="#b91c1c"/>
+            <ellipse cx="113" cy="21" rx="2.6" ry="3.6" transform="rotate(-30 113 21)" fill="#b91c1c"/>
+          </g>
+
+          <!-- Santa Body & Head -->
+          <g class="santa-body">
+            <!-- Red coat torso -->
+            <path d="M74 68 C74 51, 82 44, 92 44 C102 44, 108 51, 108 68 Z" fill="#dc2626"/>
+            <!-- Center white fur trim & black belt -->
+            <rect x="89" y="45" width="4.5" height="22" rx="2" fill="#ffffff"/>
+            <rect x="75" y="57" width="32" height="4.5" rx="1" fill="#111827"/>
+            <rect x="88.5" y="56.5" width="6" height="5.5" rx="1" fill="none" stroke="#f59e0b" stroke-width="1.5"/>
+            <!-- Santa Head -->
+            <circle cx="91" cy="36" r="10.5" fill="#fed7aa"/>
+            <!-- Rosy cheeks & smiling eye -->
+            <circle cx="95.5" cy="37" r="2.2" fill="#fb7185" opacity="0.65"/>
+            <circle cx="94" cy="33.5" r="1.3" fill="#1e293b"/>
+            <circle cx="88.5" cy="33.5" r="1.3" fill="#1e293b"/>
+            <!-- Big fluffy white beard & mustache -->
+            <path d="M80 37 C80 49, 86 55, 92.5 55 C99 55, 103 48, 102 38 C98 41, 85 41, 80 37 Z" fill="#ffffff"/>
+            <path d="M85 38 Q91.5 36 98 38" stroke="#f1f5f9" stroke-width="3" stroke-linecap="round"/>
+            <!-- Smile peeking in beard -->
+            <path d="M89.5 41 Q92 43.2 94.5 41" stroke="#b91c1c" stroke-width="1.3" stroke-linecap="round"/>
+            <!-- Red nose -->
+            <circle cx="92" cy="36.2" r="1.7" fill="#ef4444"/>
+            <!-- Santa Hat -->
+            <path d="M80 30 C82 17, 94 14, 102 22 C96 19, 88 21, 79 27 C72 28, 69 22, 69 22 C70 29, 75 31, 80 30 Z" fill="#dc2626"/>
+            <path d="M78 29 C85 24, 96 24, 102 29" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/>
+            <circle cx="68.5" cy="22" r="3.8" fill="#ffffff"/>
+          </g>
+
+          <!-- Sleigh -->
+          <g class="santa-sleigh">
+            <!-- Sleigh runners -->
+            <path d="M40 88 C32 88, 30 79, 37 78" stroke="url(#goldTrim)" stroke-width="3" stroke-linecap="round"/>
+            <path d="M40 88 L124 88 C134 88, 140 81, 137 74" stroke="url(#goldTrim)" stroke-width="3.2" stroke-linecap="round"/>
+            <line x1="60" y1="88" x2="60" y2="78" stroke="#f59e0b" stroke-width="2.6"/>
+            <line x1="108" y1="88" x2="108" y2="78" stroke="#f59e0b" stroke-width="2.6"/>
+            <!-- Sleigh main shell -->
+            <path d="M42 54 C40 68, 48 80, 66 80 L114 80 C128 80, 134 71, 132 58 C128 60, 122 61, 114 61 L74 61 C62 61, 52 58, 42 54 Z" fill="url(#sleighRed)" stroke="url(#goldTrim)" stroke-width="2"/>
+            <path d="M52 72 Q90 66 124 72" stroke="#fde68a" stroke-width="1.4" stroke-linecap="round" opacity="0.85"/>
+          </g>
+
+          <!-- Flying Reindeer (Rudolph) -->
+          <g class="santa-reindeer" transform="translate(178, 22)">
+            <!-- Back legs -->
+            <g class="reindeer-leg-back">
+              <path d="M22 46 L12 62 L6 66" stroke="#78350f" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M30 48 L24 66 L18 70" stroke="#92400e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+            </g>
+            <!-- Front legs -->
+            <g class="reindeer-leg-front">
+              <path d="M58 46 L68 62 L76 62" stroke="#92400e" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M52 48 L60 66 L68 68" stroke="#78350f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+            </g>
+            <!-- Fluffy tail -->
+            <path d="M16 38 C9 34, 8 40, 14 44" fill="#fef3c7"/>
+            <!-- Torso -->
+            <ellipse cx="38" cy="41" rx="24" ry="13" fill="#92400e"/>
+            <ellipse cx="40" cy="46" rx="18" ry="6" fill="#d97706" opacity="0.45"/>
+            <!-- Festive red collar + gold bell -->
+            <path d="M53 31 C59 34, 62 41, 59 47" stroke="#dc2626" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="61" cy="43" r="3" fill="#facc15"/>
+            <!-- Neck & Head -->
+            <path d="M52 34 L62 18 L73 20 C79 22, 82 26, 78 30 L64 38 Z" fill="#92400e"/>
+            <path d="M62 18 L74 20 L78 26 L64 30 Z" fill="#a16207"/>
+            <!-- Ear -->
+            <ellipse cx="62" cy="17" rx="3" ry="6" transform="rotate(-38 62 17)" fill="#78350f"/>
+            <!-- Antlers -->
+            <path d="M65 16 L60 5 M62 10 L55 8 M68 16 L71 3 M69 9 L76 7" stroke="#fde68a" stroke-width="2" stroke-linecap="round"/>
+            <!-- Eye -->
+            <circle cx="70" cy="24" r="1.6" fill="#0f172a"/>
+            <circle cx="70.5" cy="23.5" r="0.5" fill="#ffffff"/>
+            <!-- Glowing Rudolph red nose -->
+            <circle cx="80" cy="27" r="9" fill="url(#rudolphGlow)"/>
+            <circle cx="80" cy="27" r="3.4" fill="#ef4444"/>
+            <circle cx="79" cy="25.8" r="1" fill="#fecaca"/>
+          </g>
+        </svg>
+      </div>
+    </div>
   </div>
 
 
@@ -1196,7 +1336,7 @@
   </div>
 </footer>
 
-<script src="js/main.js?v=20261222md"></script>
+<script src="js/main.js?v=20261222santa"></script>
 
 </body>
 </html>

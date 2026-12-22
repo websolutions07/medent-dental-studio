@@ -483,4 +483,92 @@ document.addEventListener('DOMContentLoaded', () => {
     }, { passive: true });
   }
 
+  /* 14. Hero Section Snowfall Canvas */
+  const snowCanvas = document.getElementById('hero-snow-canvas');
+  if (snowCanvas && snowCanvas.getContext) {
+    const heroEl = snowCanvas.closest('.hero-home') || snowCanvas.parentElement;
+    const ctx = snowCanvas.getContext('2d');
+    const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let width = 0;
+    let height = 0;
+    let dpr = 1;
+    let flakes = [];
+
+    const createFlake = (randomY = true) => {
+      const layer = Math.random(); // 0 = distant, 1 = close
+      const radius = 1.1 + layer * 2.9;
+      return {
+        x: Math.random() * (width || 1200),
+        y: randomY ? Math.random() * (height || 700) : -10 - Math.random() * 20,
+        r: radius,
+        vy: 0.45 + layer * 1.0,
+        vx: (Math.random() - 0.5) * 0.35,
+        swayAmp: 0.3 + layer * 0.55,
+        phase: Math.random() * Math.PI * 2,
+        opacity: 0.35 + layer * 0.57
+      };
+    };
+
+    const resizeSnow = () => {
+      const rect = heroEl ? heroEl.getBoundingClientRect() : { width: window.innerWidth, height: window.innerHeight };
+      width = Math.max(1, Math.floor(rect.width));
+      height = Math.max(1, Math.floor(rect.height));
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      snowCanvas.width = width * dpr;
+      snowCanvas.height = height * dpr;
+      snowCanvas.style.width = `${width}px`;
+      snowCanvas.style.height = `${height}px`;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      const targetCount = window.innerWidth <= 640 ? 38 : 75;
+      if (flakes.length === 0) {
+        flakes = Array.from({ length: targetCount }, () => createFlake(true));
+      } else if (flakes.length > targetCount) {
+        flakes.length = targetCount;
+      } else {
+        while (flakes.length < targetCount) flakes.push(createFlake(true));
+      }
+    };
+
+    const drawFlakes = (tick = 0) => {
+      ctx.clearRect(0, 0, width, height);
+      for (let i = 0; i < flakes.length; i++) {
+        const f = flakes[i];
+        if (!prefersReduced) {
+          f.y += f.vy;
+          f.x += f.vx + Math.sin(tick * 0.015 + f.phase) * f.swayAmp;
+          if (f.y > height + f.r + 6) {
+            f.y = -f.r - 4;
+            f.x = Math.random() * width;
+          }
+          if (f.x > width + f.r + 6) f.x = -f.r - 4;
+          else if (f.x < -f.r - 6) f.x = width + f.r + 4;
+        }
+        const grad = ctx.createRadialGradient(f.x, f.y, 0, f.x, f.y, f.r);
+        grad.addColorStop(0, `rgba(255, 255, 255, ${f.opacity})`);
+        grad.addColorStop(0.65, `rgba(224, 242, 254, ${f.opacity * 0.7})`);
+        grad.addColorStop(1, 'rgba(224, 242, 254, 0)');
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    };
+
+    resizeSnow();
+    window.addEventListener('resize', resizeSnow, { passive: true });
+
+    if (prefersReduced) {
+      drawFlakes(0);
+    } else {
+      let tick = 0;
+      const animateSnow = () => {
+        tick++;
+        drawFlakes(tick);
+        requestAnimationFrame(animateSnow);
+      };
+      requestAnimationFrame(animateSnow);
+    }
+  }
+
 });
